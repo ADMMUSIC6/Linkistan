@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Page</title>
+
+    {% load static %}
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Noto+Sans:ital,wght@0,100..900;1,100..900&family=Share+Tech&family=Titillium+Web:ital,wght@0,200;0,300;0,400;0,600;0,700;0,900;1,200;1,300;1,400;1,600;1,700&display=swap" rel="stylesheet"></head>
+<body>
+    
+<div id="storyPopup"  style="position: fixed;height: 100vh;width: 100vw;z-index: 99999;background-color: black;top: 0;left: 0;" class="story-overlay">
+
+<div class="story-viewer" style="position: fixed;height: 100vh;width: 100vw;">
+
+        <!-- TOP BAR -->
+        <div class="story-header">
+            <span id="storyUsername"></span>
+            <span class="close-btn" onclick="closeStory()">×</span>
+        </div>
+
+        <!-- PROGRESS BAR -->
+        <div class="story-progress">
+            <div id="storyBar"></div>
+        </div>
+
+        <!-- STORY CONTENT -->
+        <div id="storyContent" class="story-content"></div>
+
+    </div>
+
+</div>
+    <div class="topbars" id="top">
+     <div style="display: flex;gap: 110px; align-items: center;"> 
+        <li><img style="background-color: transparent; height: 150px;filter: invert(0);" id="logo" src="{% static 'images/logo.png' %}"></a></li>       
+
+      <div class="Searchbar" style="position: relative;">
+    <input type="search"
+           id="main-search"
+           placeholder="Search..."
+           onkeydown="handleSearch(event)">
+
+    <button type="button"
+            onclick="submitSearch()"
+            style="position: absolute;left: 88%; top: 10%;background-color: transparent;border: none;">
+        <img style="height: 28px;" src="{% static 'images/search.png' %}">
+    </button>
+</div></div>
+      <ul>
+        <div class="notif-wrapper">
+
+    <div class="notif-icon" onclick="toggleNotif()">
+        <img src="{% static 'images/notification.png' %}">
+        
+        {% if unread_count > 0 %}
+        <span class="notif-badge">{{ unread_count }}</span>
+        {% endif %}
+    </div>
+
+    <div id="notifDropdown" class="notif-dropdown">
+
+        {% for n in notifications %}
+            <div class="notif-item">
+                
+                <b>{{ n.sender.username }}</b>
+
+                {% if n.notification_type == "follow" %}
+                    started following you
+                {% elif n.notification_type == "like" %}
+                    liked your post
+                {% elif n.notification_type == "message" %}
+                    sent you a message request
+                {% endif %}
+
+            </div>
+        {% empty %}
+            <p>No notifications</p>
+        {% endfor %}
+
+    </div>
+
+</div>
+       <li>
+            <a id="sett" href="{% url 'profile' request.user.username %}" style="display: flex;text-decoration: none;color: white;align-items: center;gap: 20px;">
+            <img style="border-radius:50%;filter: invert(0);border: 1px solid navy;" src="{{ profile.profile_photo.url|default:'/static/default.png' }}">
+            </a>
+        </li>  
+    </ul>
+    </div>
+ </div>
+    <div class="main-container" id = main>
+        
+<div class="bottom-bar">
+   <ul>
+    <br>
+
+    <a style="text-decoration:none; display: flex;align-items: center;" href="{% url 'chat_home'%}"><li><img src="{% static 'images/home.png' %}">HOME</li></a>
+     <li><a style="text-decoration:none; display: flex;align-items: center;gap: 20px;" href="{% url 'reels_view'%}"><img src="{% static 'images/animated.png' %}">REELS</a></li>
+
+        <li onclick="openCreatePopup()" style="cursor: pointer;" class="create-post-btn">
+            <img id = "Create" src="{% static 'images/add.png' %}">
+         CREATE</li>
+
+        <li><a style="text-decoration:none; display: flex;align-items: center;gap: 20px;" href="{%url 'explore'%}"><img src="{% static 'images/ex.png' %}">EXPLORE</a></li>
+        <li><a style="cursor: pointer;display: flex;text-decoration: none;align-items: center;gap: 27px;padding: 5px;" href="{% url 'chat' %}"><img style="filter: invert(0); height: 28px;" src="{%static 'images/chat.png'%}" alt="">MESSAGES</a></li>
+        
+        <li>
+            <a id="sett" href="{% url 'profile' request.user.username %}" style="cursor: pointer;display: flex;text-decoration: none;align-items: center;gap: 20px;">
+            <img  style="border-radius:50%; filter: invert(0);" src="{{ profile.profile_photo.url|default:'/static/default.png' }}">
+            
+            PROFILE
+            </a>
+        </li>
+    <li>----------------------</li>
+    <li><a style="height: 40px;; cursor: pointer;display: flex;text-decoration: none;align-items: center;gap: 7px;" href="{% url 'settings' %}"><img style="height: 28px;" src="{%static 'images/settings.png'%}" alt="">SETTINGS</a></li>
+        
+    <li id="logout_wa">        
+   <form method="post" action="{% url 'logout' %}" ">
+                {% csrf_token %}
+                <button style="background:transparent;border-radius: 8px;border:none;display:flex;gap: 5px; height: 40px;color:rgb(0, 0, 0);align-items: center;font-size: 16px;">
+                    <img style="filter: invert(1);height: 28px;" src="{% static 'images/logout.png' %}">
+                
+           LOGOUT   
+                </button>
+            </form>
+        </li>
+    <br><br>
+    </ul>
+
+</div>
+    <div class="feed">
+   <div class="storytime">
+    <div class="story-container" style="display: flex; gap: 10px;">
+
+        <div class="story" onclick="{% if has_story %}openStory({{ request.user.id }}, '{{ request.user.username }}'){% else %}document.getElementById('storyInput').click(){% endif %}">
+
+            <div class="story-img-wrapper"  >
+
+                <img style="border: 2px solid rgb(0, 179, 255);height: 80px ;width: 80px;;" src="{{ profile.profile_photo.url|default:'/static/default.png' }}">
+
+                {% if not has_story %}
+                <span class="add-story" style="position: absolute;font-weight: bolder;font-size: 40px;top: 24%;">
+                    +
+                </span>
+                {% endif %}
+
+            </div>
+
+            <p style="text-align: center;">You</p>
+        </div>
+        <form method="POST" action="{% url 'add_story' %}" enctype="multipart/form-data">
+            {% csrf_token %}
+            <input type="file" name="file" id="storyInput" hidden onchange="this.form.submit()">
+        </form>
+
+
+        {% for user in story_users %}
+        <div class="story" onclick="openStory({{ user.id }}, '{{ user.username }}')">
+
+            <div class="story-img-wrapper">
+                <img style="width: 80px;height: 80px;" src="{{ user.profile.profile_photo.url|default:'/static/default.png' }}">
+            </div>
+
+            <p style="text-align: center;">{{ user.username }}</p>
+        </div>
+        {% endfor %}
+
+    </div>
+</div>
+<p style="position: absolute;top:80% ; right: 7%; font-family: monospace;color: grey;">This Project is made by Aditya Mawase</p>
+
+{% for post in posts %}
+<div class="post" style="margin: 50px 0px 0px 280px;">
+    <h3 style="display: flex; align-items: center;justify-content: space-between;">
+    <div style="display: flex;align-items:center; gap: 15px; color: black;height: 100%;margin-top: 0;">
+           
+        <img src="{% if post.user.profile.profile_photo %}{{ post.user.profile.profile_photo.url }}{% else %}/static/default.png{% endif %}" 
+style="border: 1px solid rgb(0, 221, 255);width:45px; height:50px; border-radius:50%; object-fit:cover;">
+   <div>        <a href="{% url 'profile' post.user.username %}" 
+           style="text-decoration:none;color:rgb(0, 0, 0);">
+            @{{ post.user.username }}
+        </a>
+
+        <p style="font-size:12px; color:gray; margin:0;">
+            {{ post.created_at|timesince }} ago
+        </p>
+    </div>
+</div>
+
+{% if request.user != post.user %}
+<button 
+    id="follow-btn-{{ post.user.id }}"
+   onclick="toggleFollow('{{ post.user.username }}', {{ post.user.id }}, '{% url 'follow' post.user.username %}')"
+    style="height: 30px; width: 100px; background-color: black; color: white; border-radius: 18px; cursor: pointer; border: none;">
+
+    {% if post.user.id in following_users %}
+        Unfollow
+    {% else %}
+        Follow
+    {% endif %}
+
+</button>
+{% endif %}
+</h3>
+
+<img src="{{ post.image.url }}" width="100%">
+
+<p>{{ post.caption }}</p>
+<div style="display: flex;" class="action_post_btn">
+<button onclick="likePost({{ post.id }})">
+    <img id="like-icon-{{ post.id }}"
+         style="filter: invert(1);"
+         src="{% static 'images/favorite.png' %}"
+         alt="">
+</button>
+<button><img style="scale: 0.8;" src="{%static 'images/chat.png'%}" alt=""></button>
+</div>
+<p id="like-count-{{ post.id }}">
+{{ post.like_set.count }} Likes
+</p>
+
+<h4>Comments</h4>
+
+<div id="comments-{{ post.id }}">
+{% for comment in post.comment_set.all %}
+<p><strong>{{ comment.user.username }}</strong> {{ comment.text }}</p>
+{% endfor %}
+</div>
+<div style="position: relative;">
+<input type="text" id="comment-input-{{ post.id }}" placeholder="Write a comment" style="border: 1px solid gray;" >
+<button type="button" onclick="addComment({{ post.id }}, '{% url 'comment' post.id %}')" style="height: 30px; width: 100px; background-color: black; color: white; border-radius: 18px; cursor: pointer; border: none;position: absolute;right: 0;bottom: 10%;z-index: 1;" >
+Comment
+</button>
+</div>
+</div>
+
+
+{% endfor %}
+</div>
+<div class="suges">
+<div class="suggestions">
+
+    <h3 class="suggestions-title">Suggested for you</h3>
+
+    <div class="user-list">
+        {% if suggested_users %}
+            {% for user in suggested_users %}
+            <div class="suggestion-card" style="gap: 10px;display: flex; justify-content: space-between;align-items: center;margin-bottom: 10px;">
+
+                <div class="user-info" style="display: flex;align-items: center;gap: 10px;">
+                    {% if user.profile.profile_photo %}
+                        <img style="height: 40px ;width: 40px; border: 1px solid rgb(0, 149, 255);" src="{{ user.profile.profile_photo.url }}" class="avatar">
+                    {% else %}
+                        <img src="/media/default.png" class="avatar">
+                    {% endif %}
+
+                    <p class="username">@{{ user.username }}</p>
+                </div>
+
+                <button class="follow-btn" id="follow-btn-{{ user.id }}" onclick="toggleFollow('{{ user.username }}', {{ user.id }}, '{% url 'follow' user.username %}')" style="height: 30px;width: 100px;background-color: black;color: white;border-radius: 8px;">
+                    {% if user.id in following_users %}
+                        Following
+                    {% else %}
+                        Follow
+                    {% endif %}
+                </button>
+
+            </div>
+            {% endfor %}
+        {% else %}
+            <p class="no-users">No users found</p>
+        {% endif %}
+    </div>
+
+</div></div>
+</div>
+
+
+<li id="me">
+<a href="{% url 'chat' %}">
+<img src="{% static 'images/chat.png' %}"> Messages
+</a>
+</li>
+
+
+<div id="createPopup" class="popup-overlay">
+    <div class="popup-box center">
+        <span class="close-btn" onclick="closeCreatePopup()">×</span>
+        <h2>Create</h2>
+
+        <button onclick="openPostPopup()">Create Post</button>
+        <button onclick="openReelPopup()"> Create Reel</button>
+    </div>
+</div>
+
+
+<!-- POST POPUP -->
+<div id="postPopup" class="popup-overlay">
+    <div class="popup-box">
+        <span class="close-btn" onclick="closePostPopup()">×</span>
+
+        <h2>Create Post</h2>
+
+        <form method="POST" action="{% url 'create_post' %}" enctype="multipart/form-data">
+            {% csrf_token %}
+            <input type="file" name="image" required>
+            <textarea name="caption" placeholder="Write a caption..."></textarea>
+            <button type="submit">Post</button>
+        </form>
+    </div>
+</div>
+
+
+<!-- REEL POPUP -->
+<div id="reelPopup" class="popup-overlay">
+    <div class="popup-box">
+        <span class="close-btn" onclick="closeReelPopup()">×</span>
+
+        <h2>Create Reel</h2>
+
+        <form method="POST" action="{% url 'upload_reel' %}" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <input type="file" name="video" id="videoInput" accept="video/*" required>
+
+            <video id="preview" controls style="display:none;"></video>
+
+            <input type="text" name="caption" placeholder="Write caption...">
+
+            <button type="submit">Upload</button>
+        </form>
+    </div>
+</div>
+</body>
+<script>
+
+    function toggleNotif(){
+    let box = document.getElementById("notifDropdown");
+
+    if(box.style.display === "block"){
+        box.style.display = "none";
+    }else{
+        box.style.display = "block";
+    }
+}
+function openNotifications(){
+    fetch("/notifications/read/", {
+        method: "POST",
+        headers: {
+            "X-CSRFToken": getCookie("csrftoken")
+        }
+    });
+}
+function toggleFollow(username, userId, url){
+
+    console.log("CLICKED", username, userId);
+
+    let buttons = document.querySelectorAll('[id^="follow-btn-' + userId + '"]');
+
+    fetch(url, {
+        method: "POST",
+        headers: {
+            "X-CSRFToken": getCookie("csrftoken")
+        }
+    })
+    .then(res => res.json())
+    .then(data => {
+
+        console.log("RESPONSE:", data);
+
+        buttons.forEach(btn => {
+            if(data.following){
+                btn.innerText = "Following";
+                btn.style.background = "grey";
+            }else{
+                btn.innerText = "Follow";
+                btn.style.background = "black";
+            }
+        });
+
+    })
+    .catch(err => console.error("ERROR:", err));
+}
+const videoInput = document.getElementById("videoInput");
+const preview = document.getElementById("preview");
+
+if (videoInput) {
+    videoInput.addEventListener("change", function(e){
+
+        const file = e.target.files[0];
+        if (!file) return;
+
+        const tempVideo = document.createElement("video");
+        tempVideo.preload = "metadata";
+
+        tempVideo.onloadedmetadata = function () {
+            window.URL.revokeObjectURL(tempVideo.src);
+
+            if (tempVideo.duration > 60) {
+                alert("⚠️ Video must be under 60 seconds");
+                videoInput.value = "";
+                if (preview) preview.style.display = "none";
+                return;
+            }
+
+           
+            if (preview) {
+                preview.src = URL.createObjectURL(file);
+                preview.style.display = "block";
+            }
+        };
+
+        tempVideo.src = URL.createObjectURL(file);
+    });
+}
+
+function openCreatePopup(){
+    document.getElementById("createPopup").style.display = "flex";
+}
+
+// CLOSE MAIN
+function closeCreatePopup(){
+    document.getElementById("createPopup").style.display = "none";
+}
+
+
+// OPEN POST POPUP
+function openPostPopup(){
+    closeCreatePopup();
+    document.getElementById("postPopup").style.display = "flex";
+}
+function handleSearch(e){
+    if(e.key === "Enter"){
+        submitSearch();
+    }
+}
+
+function submitSearch(){
+    let value = document.getElementById("main-search").value;
+    window.location.href = "{% url 'explore' %}?q=" + encodeURIComponent(value);
+}function closePostPopup(){
+    document.getElementById("postPopup").style.display = "none";
+}
+
+
+// OPEN REEL POPUP
+function openReelPopup(){
+    closeCreatePopup();
+    document.getElementById("reelPopup").style.display = "flex";
+}
+
+// CLOSE REEL
+function closeReelPopup(){
+    document.getElementById("reelPopup").style.display = "none";
+}
+
+
+// CLICK OUTSIDE CLOSE
+window.addEventListener("click", function(e){
+    const create = document.getElementById("createPopup");
+    const reel = document.getElementById("reelPopup");
+    const post = document.getElementById("postPopup");
+
+    if(e.target === create) create.style.display = "none";
+    if(e.target === reel) reel.style.display = "none";
+    if(e.target === post) post.style.display = "none";
+});
+
+let progressTimer;
+function openStory(userId, username){
+
+    console.log("Opening story for:", userId, username);
+
+    fetch("/stories/" + userId + "/")
+    .then(res => res.text())
+    .then(html => {
+
+        console.log("HTML:", html);  // 👈 check this
+
+        document.getElementById("storyContent").innerHTML = html;
+        document.getElementById("storyPopup").style.display = "flex";
+
+        document.getElementById("storyUsername").innerText = "@" + username;
+
+        document.body.style.overflow = "hidden";
+
+        startStory();
+    });
+}
+function closeStory(){
+    document.getElementById("storyPopup").style.display = "none";
+
+    document.body.style.overflow = "auto"; // restore scroll
+
+    clearInterval(progressTimer);
+
+    document.getElementById("storyBar").style.width = "0%";
+}
+
+function startStory(){
+
+    let progress = 0;
+    const bar = document.getElementById("storyBar");
+
+    progressTimer = setInterval(()=>{
+        progress += 1;
+        bar.style.width = progress + "%";
+
+        if(progress >= 100){
+            closeStory();
+        }
+    }, 50);
+}
+
+/* CLICK OUTSIDE CLOSE */
+window.addEventListener("click", function(e){
+    const story = document.getElementById("storyPopup");
+    if(e.target === story){
+        closeStory();
+    }
+});
+
+function getCookie(name) {
+let cookieValue = null;
+if (document.cookie) {
+document.cookie.split(";").forEach(cookie => {
+cookie = cookie.trim();
+if (cookie.startsWith(name + "=")) {
+cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+}
+});
+}
+return cookieValue;
+}
+
+function addComment(postId, url){
+
+fetch(url, {
+    method: "POST",
+    headers: {
+        "X-CSRFToken": getCookie("csrftoken"),
+        "Content-Type": "application/x-www-form-urlencoded"
+    },
+    body: "comment=" + encodeURIComponent(document.getElementById("comment-input-" + postId).value)
+})
+.then(res => res.json())
+.then(data => {
+
+    if(data.error) return;
+
+    document.getElementById("comments-" + postId).innerHTML +=
+    "<p><strong>" + data.user + "</strong> " + data.text + "</p>";
+
+});
+}
+function likePost(postId){
+    fetch("/like/" + postId + "/", {
+        method: "POST",
+        headers: {
+            "X-CSRFToken": getCookie("csrftoken"),
+            "Content-Type": "application/json"
+        }
+    })
+    .then(res => res.json())
+    .then(data => {
+
+        // Update like count
+        document.getElementById("like-count-" + postId).innerText = data.count + " Likes";
+
+        // 🔥 Change icon
+        let icon = document.getElementById("like-icon-" + postId);
+
+        if(data.liked){
+            icon.src = "/static/images/heart_red.png";  
+            icon.style.filter = "none";
+        } else {
+            icon.src = "/static/images/favorite.png";   
+            icon.style.filter = "invert(1)";
+        }
+
+    });
+}
+</script>
+
+
+</html>

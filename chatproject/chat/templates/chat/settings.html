@@ -1,0 +1,267 @@
+{% load static %}
+{% load i18n %}
+<link rel="stylesheet" href="{% static 'css/style.css'%}">
+<style>
+    .settings-container {
+    max-width: 600px;
+    margin: 80px auto;
+    padding: 20px;
+    font-family: 'DM Sans', sans-serif;
+}
+
+.settings-container h2 {
+
+}
+
+.setting-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 12px;
+    border: 1px solid gray;
+    color: rgb(0, 0, 0);
+}
+
+.setting-box select,
+.setting-box input {
+    background: #222;
+    color: white;
+    border: none;
+    padding: 6px;
+    border-radius: 6px;
+}
+
+.save-btn {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(45deg, #00c6ff, #0072ff);
+    border: none;
+    border-radius: 10px;
+    color: white;
+    margin-top: 15px;
+    cursor: pointer;
+}
+
+.blocked-section {
+    margin-top: 30px;
+}
+
+.blocked-user {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px;
+    border: 1px solid red;
+    margin-bottom: 5px;
+    border-radius: 8px;
+    
+}
+
+.blocked-user button {
+    background: red;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 6px;
+}
+
+.danger-zone {
+    margin-top: 30px;
+}
+
+.danger-zone button {
+    background: rgb(220, 20, 20);
+    color: white;
+    border: none;
+    padding: 12px;
+    width: 100%;
+    border-radius: 10px;
+}
+</style>
+
+    <div class="topbars" id="top">
+     <div style="display: flex;gap: 110px; align-items: center;"> 
+        <li><img style="background-color: transparent; height: 180px;filter: invert(0);" id="logo" src="{% static 'images/logo.png' %}"></a></li>       
+
+        <form action="" class="Searchbar" style="position: relative;" >  
+      <input  type="search" name="" id="" style="border: 1px solid grey;" placeholder="Search Your Intrests.....">
+     <button style="position: absolute;left: 88%; top: 10%;background-color: transparent;border: none;" type="submit" value="Search"><img style="height: 28px;" src="{%static 'images/search.png'%}" alt=""></button>
+    </form>
+</div>
+      <ul>
+        <div class="notif-wrapper">
+
+    <div class="notif-icon" onclick="toggleNotif()">
+        <img src="{% static 'images/notification.png' %}">
+        
+        {% if unread_count > 0 %}
+        <span class="notif-badge">{{ unread_count }}</span>
+        {% endif %}
+    </div>
+
+    <div id="notifDropdown" class="notif-dropdown">
+
+        {% for n in notifications %}
+            <div class="notif-item">
+                
+                <b>{{ n.sender.username }}</b>
+
+                {% if n.notification_type == "follow" %}
+                    started following you
+                {% elif n.notification_type == "like" %}
+                    liked your post
+                {% elif n.notification_type == "message" %}
+                    sent you a message request
+                {% endif %}
+
+            </div>
+        {% empty %}
+            <p>No notifications</p>
+        {% endfor %}
+
+    </div>
+
+</div>
+       <li>
+            <a id="sett" href="{% url 'profile' request.user.username %}" style="display: flex;text-decoration: none;color: white;align-items: center;gap: 20px;">
+            <img style="border-radius:50%;filter: invert(0);border: 1px solid navy;" src="{{ profile.profile_photo.url|default:'/static/default.png' }}">
+            </a>
+        </li>  
+    </ul>
+    </div>
+    
+<div class="bottom-bar">
+   <ul>
+    <br>
+
+    <a style="text-decoration:none; display: flex;align-items: center;align-items: center;gap: 20px;width: 150px;" href="{% url 'chat_home'%}"><li><img src="{% static 'images/home.png' %}">HOME</li></a>
+     <li><a style="text-decoration:none; display: flex;align-items: center;gap: 20px;" href="{% url 'reels_view'%}"><img src="{% static 'images/animated.png' %}">REELS</a></li>
+
+        <li onclick="openCreatePopup()" style="cursor: pointer;" class="create-post-btn">
+            <img id = "Create" src="{% static 'images/add.png' %}">
+         CREATE</li>
+
+        <li><a style="text-decoration:none; display: flex;align-items: center;gap: 20px;" href="{%url 'explore'%}"><img src="{% static 'images/ex.png' %}">EXPLORE</a></li>
+        <li><a style="cursor: pointer;display: flex;text-decoration: none;align-items: center;gap: 27px;padding: 5px;" href="{% url 'chat' %}"><img style="filter: invert(0); height: 28px;" src="{%static 'images/chat.png'%}" alt="">MESSAGES</a></li>
+        
+        <li>
+            <a id="sett" href="{% url 'profile' request.user.username %}" style="cursor: pointer;display: flex;text-decoration: none;align-items: center;gap: 20px;">
+            <img  style="border-radius:50%; filter: invert(0);" src="{{ profile.profile_photo.url|default:'/static/default.png' }}">
+            
+            PROFILE
+            </a>
+        </li>
+    <li>----------------------</li>
+    <li><a style="height: 40px;; cursor: pointer;display: flex;text-decoration: none;align-items: center;gap: 7px;" href="{% url 'settings' %}"><img style="height: 28px;" src="{%static 'images/settings.png'%}" alt="">SETTINGS</a></li>
+        
+    <li id="logout_wa">        
+   <form method="post" action="{% url 'logout' %}" ">
+                {% csrf_token %}
+                <button style="background:transparent;border-radius: 8px;border:none;display:flex;gap: 5px; height: 40px;color:rgb(0, 0, 0);align-items: center;font-size: 16px;">
+                    <img style="filter: invert(1);height: 28px;" src="{% static 'images/logout.png' %}">
+                
+           LOGOUT   
+                </button>
+            </form>
+        </li>
+    <br><br>
+    </ul>
+    </div>
+<div class="settings-container">
+
+<h2>Settings</h2>
+
+<form method="POST">
+{% csrf_token %}
+
+<!-- PRIVATE -->
+<div class="setting-box">
+    <label>Private Account</label>
+    <input type="checkbox" name="is_private" {% if profile.is_private %}checked{% endif %}>
+</div>
+
+<!-- NOTIFICATIONS -->
+<div class="setting-box">
+    <label>Notifications</label>
+    <input type="checkbox" name="notifications" {% if profile.notifications_enabled %}checked{% endif %}>
+</div>
+
+<button type="submit" class="save-btn">Save Changes</button>
+
+</form>
+
+<!-- BLOCKED USERS -->
+<div class="blocked-section">
+<h3>Blocked Users</h3>
+
+{% for b in blocked_users %}
+<div class="blocked-user" id="user-{{ b.blocked.id }}">
+    <span>{{ b.blocked.username }}</span>
+    <button type="button" onclick="unblockUser({{ b.blocked.id }})">
+        Unblock
+    </button>
+</div>
+{% empty %}
+<p>No blocked users</p>
+{% endfor %}
+<!-- DELETE ACCOUNT -->
+<div class="danger-zone">
+    <h3>Danger Zone</h3>
+    <button onclick="deleteAccount()">Delete Account</button>
+</div>
+
+</div>
+
+<script>
+ 
+function getCookie(name) {
+    let cookieValue = null;
+    if (document.cookie && document.cookie !== '') {
+        const cookies = document.cookie.split(';');
+        for (let i = 0; i < cookies.length; i++) {
+            const cookie = cookies[i].trim();
+            if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                break;
+            }
+        }
+    }
+    return cookieValue;
+}
+function blockUser(username){
+  fetch(`/block/${username}/`, {
+    method: "POST",
+    headers: {
+        "X-CSRFToken": getCookie("csrftoken")
+    }
+  })
+  .then(res => res.json())
+  .then(data => {
+      if(data.blocked){
+          location.reload();
+      }
+  });
+}
+
+function unblockUser(userId){
+  fetch("{% url 'unblock_user' 0 %}".replace("0", userId), {
+    method: "POST",
+    headers: {
+        "X-CSRFToken": getCookie("csrftoken")
+    },
+    credentials: "same-origin"
+  })
+  .then(res => res.json())
+  .then(data => {
+      if(data.unblocked){
+          document.getElementById("user-" + userId).remove();
+      }
+  });
+}
+function deleteAccount(){
+    if(confirm("Are you sure? This cannot be undone.")){
+        window.location.href = "/delete-account/";
+    }
+}
+</script>

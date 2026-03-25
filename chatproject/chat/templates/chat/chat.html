@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Mini Instagram Chat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Noto+Sans:ital,wght@0,100..900;1,100..900&family=Share+Tech&family=Titillium+Web:ital,wght@0,200;0,300;0,400;0,600;0,700;0,900;1,200;1,300;1,400;1,600;1,700&display=swap" rel="stylesheet"></head>
+
+<style>
+
+body{
+    font-family: Share Tech;
+background:#f1f1f1;
+}
+
+.chat-box{
+width:400px;
+margin:50px auto;
+background:white;
+border-radius:10px;
+padding:20px;
+box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+#messages{
+height:300px;
+overflow-y:scroll;
+border:1px solid #ddd;
+padding:10px;
+}
+
+.message{
+margin:5px 0;
+}
+
+input{
+width:80%;
+padding:10px;
+}
+
+button{
+padding:10px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="chat-box">
+
+<h3>Mini Instagram Chat</h3>
+
+<div id="messages"></div>
+
+<input id="messageInput" placeholder="Type message...">
+<button onclick="sendMessage()">Send</button>
+
+</div>
+
+<script>
+
+let roomName="global"
+
+let socket = new WebSocket(
+'ws://' + window.location.host +
+'/ws/chat/' + roomName + '/'
+)
+
+socket.onmessage=function(e){
+
+let data=JSON.parse(e.data)
+
+let messages=document.getElementById("messages")
+
+messages.innerHTML += "<div class='message'><b>"+data.username+":</b> "+data.message+"</div>"
+
+}
+
+function sendMessage(){
+
+let input=document.getElementById("messageInput")
+
+socket.send(JSON.stringify({
+'message':input.value,
+'username':'{{request.user}}'
+}))
+
+input.value=""
+
+}
+
+</script>
+
+</body>
+</html>

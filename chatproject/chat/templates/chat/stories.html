@@ -1,0 +1,10 @@
+
+
+
+{% for story in stories %}
+    {% if story.image %}
+        <img src="{{ story.image.url }}">
+    {% elif story.video %}
+        <video src="{{ story.video.url }}" autoplay></video>
+    {% endif %}
+{% endfor %}

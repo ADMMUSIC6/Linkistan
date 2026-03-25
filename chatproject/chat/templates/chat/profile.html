@@ -1,0 +1,273 @@
+{% load static %}
+<link rel="stylesheet" href="{%static 'css/style.css'%}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Noto+Sans:ital,wght@0,100..900;1,100..900&family=Share+Tech&family=Titillium+Web:ital,wght@0,200;0,300;0,400;0,600;0,700;0,900;1,200;1,300;1,400;1,600;1,700&display=swap" rel="stylesheet">
+<body>
+
+    <div class="topbars" id="top">
+     <div style="display: flex;gap: 110px; align-items: center;"> 
+        <li><img style="background-color: transparent; height: 140px;filter: invert(0);" id="logo" src="{% static 'images/logo.png' %}"></li>       
+
+        <form action="" class="Searchbar" style="position: relative;" >  
+      <input  type="search" name="" id="" style="border: 1px solid grey;" placeholder="Search Your Intrests.....">
+     <button style="position: absolute;left: 88%; top: 10%;background-color: transparent;border: none;" type="submit" value="Search"><img style="height: 28px;" src="{%static 'images/search.png'%}" alt=""></button>
+    </form>
+</div>
+      <ul>
+        <div class="notif-wrapper">
+
+    <div class="notif-icon" onclick="toggleNotif()">
+        <img src="{% static 'images/notification.png' %}">
+        
+        {% if unread_count > 0 %}
+        <span class="notif-badge">{{ unread_count }}</span>
+        {% endif %}
+    </div>
+
+    <div id="notifDropdown" class="notif-dropdown">
+
+        {% for n in notifications %}
+            <div class="notif-item">
+                
+                <b>{{ n.sender.username }}</b>
+
+                {% if n.notification_type == "follow" %}
+                    started following you
+                {% elif n.notification_type == "like" %}
+                    liked your post
+                {% elif n.notification_type == "message" %}
+                    sent you a message request
+                {% endif %}
+
+            </div>
+        {% empty %}
+            <p>No notifications</p>
+        {% endfor %}
+
+    </div>
+
+</div>
+       <li>
+            <a id="sett" href="{% url 'profile' request.user.username %}" style="display: flex;text-decoration: none;color: white;align-items: center;gap: 20px;">
+            <img style="border-radius:50%;filter: invert(0);border: 1px solid navy;" src="{{ profile.profile_photo.url|default:'/static/default.png' }}">
+            </a>
+        </li>  
+    </ul>
+    </div>
+<div class="profile-container">
+
+<div class="profile-card">
+
+<div class="profile-info">
+
+<h2 style="font-family:'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;">@{{ profile_user.username }}</h2>
+<img id="setting" src="{% static 'images/settings.png' %}" alt="">
+
+<br>
+
+<div class="profile-stats">
+
+<div style="display:flex; gap:8px; align-items:center;">
+<b>{{ posts|length }}</b>
+<p>Posts</p>
+</div>
+
+<div style="display:flex; gap:8px; align-items:center;">
+<b>{{ followers_count }}</b>
+<p>Followers</p>
+</div>
+
+<div style="display:flex; gap:8px; align-items:center;">
+<b>{{ following_count }}</b>
+<p>Following</p>
+</div>
+
+</div>
+
+<p class="bio">{{ profile.bio }}</p>
+
+{% if request.user.username == profile_user.username %}
+
+<form method="POST" enctype="multipart/form-data" class="profile-form">
+{% csrf_token %}
+
+<label for="photoInput">
+
+{% if profile.profile_photo %}
+<img src="{{ profile.profile_photo.url }}" class="profile-img" style="position:absolute; right:10%; top:2%; cursor:pointer;">
+{% else %}
+<img src="/media/Default.png" class="profile-img" style="position:absolute; right:10%; top:2%; cursor:pointer;">
+{% endif %}
+
+</label>
+
+<input type="file" id="photoInput" name="photo" hidden>
+
+<textarea name="bio" placeholder="Update your bio...">{{ profile.bio }}</textarea>
+
+<button type="submit">Update Profile</button>
+
+</form>
+
+{% else %}
+
+{% if profile.profile_photo %}
+<img src="{{ profile.profile_photo.url }}" class="profile-img" style="position:absolute; right:10%; top:2%;">
+{% else %}
+<img src="/media/default.png" class="profile-img" style="position:absolute; right:10%; top:2%;">
+{% endif %}
+
+
+<!-- ===== FOLLOW BUTTON (FIXED) ===== -->
+<button class="follow-btn"
+onclick="followUser('{% url 'follow' profile_user.username %}')">
+{% if is_following %}
+Unfollow
+{% else %}
+Follow
+{% endif %}
+</button>
+<button class="message-btn"
+onclick="sendMessageRequest('{% url 'send_chat_request' profile_user.username %}')">
+Message
+</button>
+
+{% endif %}
+{% if request.user != profile_user %}
+<button onclick="blockUser('{{ profile_user.username }}')">
+    🚫 Block
+</button>
+{% endif %}
+
+</div>
+
+</div>
+
+<div class="profile-posts-grid">
+
+{% for post in posts %}
+
+<div class="post-wrapper">
+
+{% if post.image %}
+<img src="{{ post.image.url }}" class="profile-post-img">
+{% else %}
+<img src="/media/default.png" class="profile-post-img">
+{% endif %}
+
+{% if request.user == post.user %}
+<form method="POST" action="{% url 'delete_post' post.id %}" class="delete-form">
+{% csrf_token %}
+<button type="submit" class="delete-btn">🗑</button>
+</form>
+{% endif %}
+
+</div>
+
+{% empty %}
+<p style="color:white; text-align:center;">No posts yet</p>
+{% endfor %}
+
+</div>
+
+</div>
+
+     
+<div class="bottom-bar">
+   <ul>
+    <br>
+
+    <a style="text-decoration:none; display: flex;align-items: center;" href="{% url 'chat_home'%}"><li><img src="{% static 'images/home.png' %}">HOME</li></a>
+     <li><a style="text-decoration:none; display: flex;align-items: center;gap: 20px;" href="{% url 'reels_view'%}"><img src="{% static 'images/animated.png' %}">REELS</a></li>
+
+        <li onclick="openCreatePopup()" style="cursor: pointer;" class="create-post-btn">
+            <img id = "Create" src="{% static 'images/add.png' %}">
+         CREATE</li>
+
+        <li><a style="text-decoration:none; display: flex;align-items: center;gap: 20px;" href="{%url 'explore'%}"><img src="{% static 'images/ex.png' %}">EXPLORE</a></li>
+        <li><a style="cursor: pointer;display: flex;text-decoration: none;align-items: center;gap: 27px;padding: 5px;" href="{% url 'chat' %}"><img style="filter: invert(0); height: 28px;" src="{%static 'images/chat.png'%}" alt="">MESSAGES</a></li>
+        
+        <li>
+            <a id="sett" href="{% url 'profile' request.user.username %}" style="cursor: pointer;display: flex;text-decoration: none;align-items: center;gap: 20px;">
+            <img  style="border-radius:50%; filter: invert(0);" src="{{ profile.profile_photo.url|default:'/static/default.png' }}">
+            
+            PROFILE
+            </a>
+        </li>
+    <li>----------------------</li>
+    <li><a style="height: 40px;; cursor: pointer;display: flex;text-decoration: none;align-items: center;gap: 7px;" href="{% url 'settings' %}"><img style="height: 28px;" src="{%static 'images/settings.png'%}" alt="">SETTINGS</a></li>
+        
+    <li id="logout_wa">        
+   <form method="post" action="{% url 'logout' %}" ">
+                {% csrf_token %}
+                <button style="background:transparent;border-radius: 8px;border:none;display:flex;gap: 5px; height: 40px;color:rgb(0, 0, 0);align-items: center;font-size: 16px;">
+                    <img style="filter: invert(1);height: 28px;" src="{% static 'images/logout.png' %}">
+                
+           LOGOUT   
+                </button>
+            </form>
+        </li>
+    <br><br>
+    </ul>
+
+</div>
+    <script>
+function getCookie(name) {
+    let cookieValue = null;
+    let cookies = document.cookie.split(";");
+    for (let i = 0; i < cookies.length; i++) {
+        let cookie = cookies[i].trim();
+        if (cookie.startsWith(name + "=")) {
+            cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+        }
+    }
+    return cookieValue;
+}
+
+/* ===== FOLLOW ===== */
+function followUser(url){
+    fetch(url, {
+        method: "POST",
+        headers: {
+            "X-CSRFToken": getCookie("csrftoken"),
+        }
+    })
+    .then(res => res.json())
+    .then(data => {
+        alert("✅ Follow updated");
+        location.reload();
+    });
+}
+
+/* ===== MESSAGE ===== */
+function sendMessageRequest(url){
+    fetch(url, {
+        method: "POST",
+        headers: {
+            "X-CSRFToken": getCookie("csrftoken"),
+        }
+    })
+    .then(res => res.json())
+    .then(data => {
+        alert("📩 Message request sent!");
+    });
+}
+
+/* ===== BLOCK ===== */
+function blockUser(url){
+    fetch(url, {
+        method: "POST",
+        headers: {
+            "X-CSRFToken": getCookie("csrftoken"),
+        }
+    })
+    .then(res => res.json())
+    .then(data => {
+        alert("🚫 User blocked");
+        location.reload();
+    });
+}
+
+</script>
+</body>

@@ -1,0 +1,872 @@
+*{
+    font-family:'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+}
+body{
+    background-color: white;
+     margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    list-style: none;     
+}
+.topbars{
+    display: flex;
+    justify-content: center;
+    background-color: rgb(255, 255, 255);
+    height: 90px;
+    width: 100%;
+    border: 1px solid gray;
+    gap: 52%;
+    position: fixed;
+    z-index: 10;
+    top: 0;
+}
+
+.topbars input{
+    height: 40px;
+    width: 300px;
+    background-color: transparent;
+    border-radius: 8px;
+}
+.topbars input::placeholder{
+    padding-left: 20px;
+}
+.topbars ul{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    
+    list-style: none;
+}
+.topbars img{
+    height: 30px;
+    filter: invert(1);
+}
+.main-container{
+    display: flex;
+     width: 100%;
+     gap: 20px;
+}
+.bottom-bar{
+    position: fixed;
+    left: 0;
+    top: 9.3%;
+    width: 210px;
+    height: 100vh;
+     color: white;
+      display: flex;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+}
+.bottom-bar ul{
+    height: 100%;
+     border: 1px solid gray;
+    background-color: rgb(255, 255, 255);
+    width: 100%;
+    color:black;
+    justify-self: center;
+        display: flex;
+    flex-direction: column;
+    gap: 26px;
+    list-style: none;
+}
+.bottom-bar ul li{
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    color: black;
+}
+.bottom-bar img{
+    height: 40px;
+    filter: invert(1);
+}
+.bottom-bar a{
+    color: black;
+}
+.storytime{
+    width: 800px;
+    display: flex;
+    height: 120px;
+    padding: 10px;
+    border-radius:18px;
+    margin: 100px 0px 0px 280px;
+    border: 1px solid gray;
+}
+.storytime img{
+    height: 80px;
+    border: 2px solid red;
+    border-radius: 50%;
+}
+.story-img-wrapper{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.post{
+    margin-top: 100px;
+    padding: 10px;
+    border: 1px solid gray;
+    width: 800px;
+    position: relative;
+    border-radius: 18px;
+    box-shadow: 2px 2px 10px 2px rgb(207, 207, 207);
+}
+.post img{
+    height: 100%;
+    border-radius: 18px;
+}
+.post h3{
+    color: black;
+}
+.action_post_btn button{
+padding: 5px;
+    height: 50px;
+background-color: transparent;
+border:none;
+}
+.action_post_btn{
+    margin-left: -10px;
+}
+.post input{
+    width: 100%;
+    position: relative;
+    z-index: 1;
+    height: 40px;
+    border-radius: 8px;
+}
+.post input::placeholder{
+    padding-left: 10px;
+}
+.post-btn-home{
+    display: flex;
+    justify-content: center;
+    z-index: 2;
+    position: absolute;
+    right: 1%;
+    height: 40px;
+    scale: 0.8;
+    width: 40px;
+    bottom: 5%;
+    background-color: black;
+    border-radius: 50%;
+}
+.post-btn-home:hover{
+    filter: invert(1);
+   border: 1px solid gray;
+}
+
+.bottom-bar ul li:hover{
+    border: 1px solid gray;
+    border-radius: 18px;
+    width: 150px;
+  filter: invert(0);
+     transition: all 0.3s ease-in-out;
+}
+.bottom-bar ul li{
+    border: 1px solid white;
+}
+
+.bottom-bar ul li a{
+    border: 1px solid white;
+}
+.bottom-bar ul li img:hover{
+filter: invert(0);
+}
+.bottom-bar ul li a:hover{
+   border: 1px solid gray;
+    border-radius: 18px;
+    
+    width: 200px;
+ 
+transition: all 0.3s ease-in-out;
+}
+.logout_wa:hover{
+    width: 150px ;
+    filter: invert(1);
+}
+.suggestions{
+    width: 300px;
+    height: 400px;
+    margin: 100px 0px 0px 0px;
+    border-radius:8px ;
+    padding: 10px;
+    overflow: scroll;
+    border: 1px solid grey;
+}
+.suggestions img{
+    height: 50px;
+    border-radius: 50%;
+    border: 1px solid red;
+    object-fit: cover;
+}
+.user-list{
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.suggestion-card{
+    background-color: aliceblue;
+    padding: 10px;
+    border-radius: 18px;
+}
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+/* Track (background) */
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+/* Thumb (the draggable part) */
+::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 5px;
+}
+
+/* Thumb on hover */
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+#me {
+    height: 30px;
+    position: absolute;
+    right: 12%;
+    bottom: 5%;
+}
+#me a{
+
+    height: 40px;
+    width: 150px;
+    display: flex;
+    justify-content: center;
+    padding: 10px;
+    gap: 10px;
+    align-items: center;
+    color: white;
+    border: 1px solid transparent;
+    border-radius: 18px;
+    font-size: 18px;
+    text-decoration: none;
+    background-color: black;
+}
+#me img{
+    filter: invert(1);
+    height: 30px;
+}
+#me a:hover{
+    filter: invert(1);
+    transition: all 0.3s ease-in-out;
+    border: 1px solid gray;
+}
+
+.chat-container {
+    display: flex;
+    margin: 80px 0px 0px 250px;
+    height: calc(100vh - 80px);
+}
+.sidebar{
+    border: 1px solid gray;
+    width: 300px;
+    padding-left: 10px;
+}
+
+
+/* REQUESTS */
+.requests h4 {
+    margin-bottom: 10px;
+    color: #666;
+}
+
+.request-card {
+    display: flex;
+    justify-content: space-between;
+    background: #f9fafc;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 8px;
+}
+
+.request-card a {
+    text-decoration: none;
+    margin-left: 8px;
+}
+
+/* CONTACTS */
+.contacts {
+    margin-top: 15px;
+}
+
+.contact {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px;
+    border-radius: 12px;
+    transition: 0.2s;
+}
+
+.contact:hover {
+    background: #f2f4f8;
+}
+
+.contact img {
+    height: 45px;
+    width: 45px;
+    border-radius: 50%;
+}
+
+.online {
+    color: green;
+    font-size: 12px;
+}
+
+.offline {
+    color: gray;
+    font-size: 12px;
+}
+
+/* CHAT AREA */
+.chat-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: #f9fafc;
+}
+
+/* HEADER */
+.chat-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 20px;
+    background: #ffffff;
+    border-bottom: 1px solid #eee;
+}
+
+.chat-header img {
+    height: 45px;
+    width: 45px;
+    border-radius: 50%;
+}
+
+/* MESSAGES */
+.messages {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.message {
+    max-width: 60%;
+    padding: 12px 15px;
+    margin-bottom: 10px;
+    border-radius: 18px;
+    font-size: 14px;
+}
+
+/* SENT */
+.sent {
+    background: #4f8cff;
+    color: white;
+    margin-left: auto;
+    border-bottom-right-radius: 5px;
+}
+
+/* RECEIVED */
+.received {
+    background: #ffffff;
+    color: #333;
+    border: 1px solid #eee;
+    border-bottom-left-radius: 5px;
+}
+
+/* INPUT */
+.chat-input {
+    display: flex;
+    padding: 15px;
+    background: #ffffff;
+    border-top: 1px solid #eee;
+}
+
+.chat-input input {
+    flex: 1;
+    padding: 12px;
+    border-radius: 30px;
+    border: 1px solid #ddd;
+    outline: none;
+}
+
+.chat-input button {
+    margin-left: 10px;
+    padding: 10px 20px;
+    border-radius: 30px;
+    border: none;
+    background: #4f8cff;
+    color: white;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.chat-input button:hover {
+    background: #3a6fd9;
+}
+
+/* NO CHAT */
+.no-chat {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    color: #888;
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #ccc;
+    border-radius: 10px;
+}
+.profile-container{
+    margin-top: 100px;
+    margin-left: 17%;
+    width: 70%;
+    color: #222;
+}
+
+/* BACK BUTTON */
+.back-btn{
+    margin-left: 17%;
+    display: inline-block;
+    margin-top: 90px;
+    text-decoration: none;
+    color: #555;
+    font-size: 14px;
+}
+
+/* PROFILE CARD */
+.profile-card{
+    background: #fff;
+    border-radius: 16px;
+    padding: 25px;
+    border: 1px solid gray;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+    position: relative;
+}
+
+/* PROFILE INFO */
+.profile-info h2{
+    font-size: 22px;
+    font-weight: 600;
+}
+
+/* PROFILE IMAGE */
+.profile-img{
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    object-fit: cover;
+    
+    border: 2px solid #00eeff;
+}
+
+/* STATS */
+.profile-stats{
+    display: flex;
+    gap: 25px;
+    margin: 15px 0;
+}
+
+.profile-stats b{
+    font-size: 16px;
+}
+
+.profile-stats p{
+    font-size: 13px;
+    color: #666;
+}
+
+/* BIO */
+.bio{
+    font-size: 14px;
+    color: #444;
+    margin-bottom: 15px;
+}
+
+/* FORM */
+.profile-form textarea{
+    width: 100%;
+    height: 70px;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    padding: 10px;
+    outline: none;
+    resize: none;
+    margin-bottom: 10px;
+}
+
+.profile-form button{
+    padding: 8px 15px;
+    border: none;
+    border-radius: 8px;
+    background: #4f8cff;
+    color: white;
+    cursor: pointer;
+}
+
+/* BUTTONS */
+.follow-btn,
+.message-btn{
+    padding: 8px 14px;
+    border-radius: 8px;
+    border: none;
+    font-size: 13px;
+    cursor: pointer;
+    margin-right: 8px;
+}
+
+.follow-btn{
+    background: #4f8cff;
+    color: #fff;
+}
+
+.message-btn{
+    background: #f1f3f7;
+    color: #333;
+}
+
+/* POSTS GRID */
+.profile-posts-grid{
+    margin-top: 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 10px;
+}
+
+/* POST CARD */
+.post-wrapper{
+    position: relative;
+}
+
+.profile-post-img{
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+/* DELETE BUTTON */
+.delete-btn{
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    border: none;
+    background: rgba(0,0,0,0.6);
+    color: white;
+    border-radius: 6px;
+    padding: 4px 6px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+/* SETTINGS ICON */
+#setting{
+    height: 20px;
+    position: absolute;
+    right: 20px;
+    top: 20px;
+    cursor: pointer;
+}
+.popup-overlay{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    background: rgba(0,0,0,0.6);
+
+    display: none;
+    justify-content: center;
+    align-items: center;
+
+    z-index: 9999;
+}
+
+/* BOX */
+.popup-box{
+    background: white;
+    padding: 25px;
+    border-radius: 16px;
+    width: 320px;
+    position: relative;
+    text-align: center;
+}
+
+/* BUTTONS */
+.popup-box button{
+    width: 100%;
+    margin-top: 10px;
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    background: #000000;
+    color: white;
+    cursor: pointer;
+}
+
+/* INPUTS */
+.popup-box input,
+.popup-box textarea{
+    width: 100%;
+    margin-top: 10px;
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+}
+
+/* CLOSE BUTTON */
+.close-btn{
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+/* VIDEO PREVIEW */
+#preview{
+    width: 100%;
+    margin-top: 10px;
+    border-radius: 10px;
+}
+.story-overlay{
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 100vw;
+    height: 100vh;
+
+    background: black;
+
+    display: none;
+    justify-content: center;
+    align-items: center;
+
+    z-index: 999999;
+}
+
+.story-viewer{
+    width: 400px;
+    height: 90vh;
+
+    border-radius: 20px;
+    overflow: hidden;
+
+    background: black;
+
+    position: relative;
+}
+
+/* HEADER */
+.story-header{
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    color: white;
+    z-index: 10;
+}
+
+/* PROGRESS BAR */
+.story-progress{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: rgba(255,255,255,0.3);
+}
+
+#storyBar{
+    height: 100%;
+    width: 0%;
+    background: white;
+}
+
+/* CONTENT */
+.story-content{
+    width: 100%;
+    height: 100%;
+}
+
+.story-content img,
+.story-content video{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+/* CLOSE BUTTON */
+.close-btn{
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.notif-wrapper{
+    position: relative;
+}
+
+.notif-icon{
+    position: relative;
+    cursor: pointer;
+}
+
+.notif-badge{
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: red;
+    color: white;
+    font-size: 12px;
+    padding: 2px 6px;
+    z-index: 9999999;
+    border-radius: 50%;
+}
+
+.notif-dropdown{
+    position: absolute;
+    top: 40px;
+    right: 0;
+    width: 300px;
+
+    background: white;
+    color: black;
+
+    border-radius: 10px;
+    padding: 10px;
+
+    display: none;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+}
+
+.notif-item{
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+}
+
+.story-viewer{
+    width: 100vw;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background: black;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+#btn_comment:hover{
+filter: invert(1);
+border: 1px solid gray;
+border-radius: 18px;
+}
+@media (max-width: 768px){
+
+    /* 🔥 FIX MAIN LAYOUT */
+    .main-container{
+        flex-direction: column;
+        padding-bottom: 70px; /* space for bottom bar */
+    }
+
+    /* 🔥 BOTTOM BAR FIXED */
+    .bottom-bar{
+        position: fixed;
+        bottom: 0;
+        top: auto;
+        left: 0;
+        width: 100%;
+        height: 60px;
+        background: white;
+        border-top: 1px solid #ddd;
+        z-index: 9999;
+    }
+
+    /* 🔥 ROW LAYOUT */
+    .bottom-bar ul{
+        flex-direction: row;
+        justify-content: space-around;
+        align-items: center;
+        height: 100%;
+        padding: 0;
+        margin: 0;
+        gap: 0;
+    }
+
+    /* 🔥 EACH ITEM */
+    .bottom-bar ul li{
+        display: flex;
+        flex-direction: column; /* icon above */
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+        font-size: 10px;
+    }
+
+    /* 🔥 HIDE TEXT (IMPORTANT) */
+    .bottom-bar ul li{
+        font-size: 0; /* hides text */
+    }
+
+    /* OR better (clean way) */
+    .bottom-bar ul li a{
+        font-size: 0;
+    }
+
+    /* 🔥 ICON SIZE */
+    .bottom-bar img{
+        height: 22px;
+    }
+
+    /* 🔥 REMOVE SIDE BAR SPACE */
+    .post{
+        margin: 100px 10px 0 10px !important;
+        width: auto;
+    }
+
+    .storytime{
+        margin: 100px 10px 0 10px;
+        width: auto;
+    }
+
+    /* 🔥 HIDE RIGHT SUGGESTION */
+    .suges{
+        display: none;
+    }
+
+    /* 🔥 TOP BAR FIX */
+    .topbars{
+        gap: 10px;
+        justify-content: space-between;
+        padding: 0 10px;
+    }
+
+    .topbars input{
+        width: 120px;
+    }
+
+    #me{
+        display: none;
+    }
+
+}

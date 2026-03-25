@@ -1,0 +1,243 @@
+{% load static %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Noto+Sans:ital,wght@0,100..900;1,100..900&family=Share+Tech&family=Titillium+Web:ital,wght@0,200;0,300;0,400;0,600;0,700;0,900;1,200;1,300;1,400;1,600;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+  
+<body>
+         
+    <div class="topbars" id="top">
+     <div style="display: flex;gap: 110px; align-items: center;"> 
+        <li><img style="background-color: transparent; height: 140px;filter: invert(0);" id="logo" src="{% static 'images/logo.png' %}"></a></li>       
+
+        <form action="" class="Searchbar" style="position: relative;" >  
+      <input  type="search" name="" id="" style="border: 1px solid grey;" placeholder="Search Your Intrests.....">
+     <button style="position: absolute;left: 88%; top: 10%;background-color: transparent;border: none;" type="submit" value="Search"><img style="height: 28px;" src="{%static 'images/search.png'%}" alt=""></button>
+    </form>
+</div>
+      <ul>
+        <div class="notif-wrapper">
+
+    <div class="notif-icon" onclick="toggleNotif()">
+        <img src="{% static 'images/notification.png' %}">
+        
+        {% if unread_count > 0 %}
+        <span class="notif-badge">{{ unread_count }}</span>
+        {% endif %}
+    </div>
+
+    <div id="notifDropdown" class="notif-dropdown">
+
+        {% for n in notifications %}
+            <div class="notif-item">
+                
+                <b>{{ n.sender.username }}</b>
+
+                {% if n.notification_type == "follow" %}
+                    started following you
+                {% elif n.notification_type == "like" %}
+                    liked your post
+                {% elif n.notification_type == "message" %}
+                    sent you a message request
+                {% endif %}
+
+            </div>
+        {% empty %}
+            <p>No notifications</p>
+        {% endfor %}
+
+    </div>
+
+</div>
+       <li>
+            <a id="sett" href="{% url 'profile' request.user.username %}" style="display: flex;text-decoration: none;color: white;align-items: center;gap: 20px;">
+            <img style="border-radius:50%;filter: invert(0);border: 1px solid navy;" src="{{ profile.profile_photo.url|default:'/static/default.png' }}">
+            </a>
+        </li>  
+    </ul>
+    </div> 
+<div class="chat-container">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+
+
+        <!-- Requests -->
+        <div class="requests">
+                  <h2 class="logo">Messages</h2>
+
+            <h4>Requests</h4>
+            {% for req in requests %}
+                <div class="request-card">
+                    <span>{{ req.sender.username }}</span>
+                    <div>
+                        <a href="{% url 'accept_request' req.id %}">✔</a>
+                        <a href="{% url 'decline_request' req.id %}">✖</a>
+                    </div>
+                </div>
+            {% empty %}
+                <p class="no-req">No requests</p>
+            {% endfor %}
+        </div>
+<hr>
+    
+<h2 style="margin-left: 10px;">Your Connections</h2>
+<div class="contacts">
+            {% for c in contacts %}
+                <a href="{% url 'chat_user' c.contact.username %}" class="contact" style="text-decoration: none;">
+                    
+                    <img src="{{ c.contact.profile.profile_photo.url|default:'/static/default.png' }}">
+                    
+                    <div style="color: black; text-decoration: none;"> 
+                        <span>{{ c.contact.username }}</span>
+                        {% if c.contact.profile.is_online %}
+                            <small class="online">Online</small>
+                        {% else %}
+                            <small class="offline">Offline</small>
+                        {% endif %}
+                    </div>
+
+                </a>
+            {% endfor %}
+        </div>
+
+    </div>
+
+    <!-- CHAT AREA -->
+    <div class="chat-area">
+
+        {% if other_user %}
+
+        <!-- HEADER -->
+        <div class="chat-header">
+            <img src="{{ other_user.profile.profile_photo.url }}">
+            <div>
+                <h3>{{ other_user.username }}</h3>
+                {% if other_user.profile.is_online %}
+                    <span class="online">Active now</span>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- MESSAGES -->
+        <div id="messages" class="messages">
+            {% for m in messages %}
+                <div class="message {% if m.sender == request.user %}sent{% else %}received{% endif %}">
+                    {{ m.message }}
+                </div>
+            {% endfor %}
+        </div>
+
+        <!-- INPUT -->
+        <div class="chat-input">
+            <input id="msg" placeholder="Message...">
+            <button onclick="sendMsg()">Send</button>
+        </div>
+
+        {% else %}
+            <div class="no-chat">
+                <h2>Select a chat</h2>
+            </div>
+        {% endif %}
+
+    </div>
+
+</div>     
+<div class="bottom-bar">
+   <ul>
+    <br>
+
+    <a style="text-decoration:none; display: flex;align-items: center;" href="{% url 'chat_home'%}"><li><img src="{% static 'images/home.png' %}">HOME</li></a>
+     <li><a style="text-decoration:none; display: flex;align-items: center;gap: 20px;" href="{% url 'reels_view'%}"><img src="{% static 'images/animated.png' %}">REELS</a></li>
+
+        <li onclick="openCreatePopup()" style="cursor: pointer;" class="create-post-btn">
+            <img id = "Create" src="{% static 'images/add.png' %}">
+         CREATE</li>
+
+        <li><a style="text-decoration:none; display: flex;align-items: center;gap: 20px;" href="{%url 'explore'%}"><img src="{% static 'images/ex.png' %}">EXPLORE</a></li>
+        <li><a style="cursor: pointer;display: flex;text-decoration: none;align-items: center;gap: 27px;padding: 5px;" href="{% url 'chat' %}"><img style="filter: invert(0); height: 28px;" src="{%static 'images/chat.png'%}" alt="">MESSAGES</a></li>
+        
+        <li>
+            <a id="sett" href="{% url 'profile' request.user.username %}" style="cursor: pointer;display: flex;text-decoration: none;align-items: center;gap: 20px;">
+            <img  style="border-radius:50%; filter: invert(0);" src="{{ profile.profile_photo.url|default:'/static/default.png' }}">
+            
+            PROFILE
+            </a>
+        </li>
+    <li>----------------------</li>
+    <li><a style="height: 40px;; cursor: pointer;display: flex;text-decoration: none;align-items: center;gap: 7px;" href="{% url 'settings' %}"><img style="height: 28px;" src="{%static 'images/settings.png'%}" alt="">SETTINGS</a></li>
+        
+    <li id="logout_wa">        
+   <form method="post" action="{% url 'logout' %}" ">
+                {% csrf_token %}
+                <button style="background:transparent;border-radius: 8px;border:none;display:flex;gap: 5px; height: 40px;color:rgb(0, 0, 0);align-items: center;font-size: 16px;">
+                    <img style="filter: invert(1);height: 28px;" src="{% static 'images/logout.png' %}">
+                
+           LOGOUT   
+                </button>
+            </form>
+        </li>
+    <br><br>
+    </ul>
+
+</div>
+<script>
+const username = "{{ other_user.username|default:'' }}";
+const currentUser = "{{ request.user.username }}";
+
+let socket = null;
+
+if (username && username !== "") {
+
+    socket = new WebSocket(
+        'ws://' + window.location.host + '/ws/chat/' + username + '/'
+    );
+
+    socket.onmessage = function(e){
+        const data = JSON.parse(e.data);
+
+        let messages = document.getElementById("messages");
+
+        messages.innerHTML += `
+            <div class="message ${data.sender === currentUser ? "sent" : "received"}">
+                ${data.message}
+            </div>
+        `;
+
+        scrollToBottom();
+    };
+}
+
+// SEND MESSAGE
+function sendMsg(){
+
+    if (!socket) {
+        alert("Select a user first");
+        return;
+    }
+
+    let input = document.getElementById("msg");
+    let message = input.value;
+
+    if (message.trim() === "") return;
+
+    socket.send(JSON.stringify({
+        "message": message,
+        "sender": currentUser
+    }));
+
+    input.value = "";
+}
+
+// AUTO SCROLL
+function scrollToBottom(){
+    let messages = document.getElementById("messages");
+    messages.scrollTop = messages.scrollHeight;
+}
+
+// scroll on load
+setTimeout(scrollToBottom, 100);
+</script>
+
+
+</body>

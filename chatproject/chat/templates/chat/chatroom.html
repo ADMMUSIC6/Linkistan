@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>Chat with {{ other_user.username }}</h2>
+
+<div>
+
+{% for m in messages %}
+
+<p><b>{{ m.sender }}</b>: {{ m.message }}</p>
+
+{% endfor %}
+
+</div>
+
+<div id="messages">
+{% for m in messages %}
+<p><b>{{ m.sender }}</b>: {{ m.message }}</p>
+{% endfor %}
+</div>
+
+<input id="msg" placeholder="Type message">
+
+<input type="file" id="fileInput">
+
+<button onclick="sendMsg()">Send</button>
+
+<script>
+
+const username = "{{ other_user.username }}"
+
+const socket = new WebSocket(
+"ws://" + window.location.host + "/ws/chat/" + username + "/"
+)
+
+socket.onmessage = function(e){
+
+const data = JSON.parse(e.data)
+
+let messages = document.getElementById("messages")
+
+messages.innerHTML += "<p><b>" + data.sender + "</b>: " + data.message + "</p>"
+
+}
+
+function sendMsg(){
+
+let input = document.getElementById("msg")
+
+let message = input.value
+
+socket.send(JSON.stringify({
+"message": message,
+"sender": "{{request.user.username}}"
+}))
+
+input.value = ""
+
+}
+
+
+</script>
+</body>
+</html>

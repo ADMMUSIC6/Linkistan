@@ -1,0 +1,477 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Noto+Sans:ital,wght@0,100..900;1,100..900&family=Share+Tech&family=Titillium+Web:ital,wght@0,200;0,300;0,400;0,600;0,700;0,900;1,200;1,300;1,400;1,600;1,700&display=swap" rel="stylesheet"></head>
+
+<style>
+.main-container{
+    margin-top: 100px;
+    margin-left:17%;
+    width:70%;
+    padding:20px;
+    color:#222;
+    display: flex;
+    flex-direction: column;
+       
+}
+.section h2 {
+    margin-bottom: 12px;
+    font-weight: 600;
+    color: #111;
+}
+
+/* TRENDING */
+.trending{
+    display:flex;
+    gap:15px;
+    overflow-x:auto;
+    padding-bottom:10px;
+}
+
+.trend-card{
+    min-width:200px;
+    height:120px;
+    border-radius:14px;
+    overflow:hidden;
+    background:#fff;
+    box-shadow:0 4px 12px rgba(0,0,0,0.08);
+    transition:0.3s;
+    cursor:pointer;
+}
+
+.trend-card:hover{
+    transform:scale(1.05);
+}
+
+.trend-card img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+/* REELS */
+.reels-row{
+    display:flex;
+    gap:12px;
+    overflow-x:auto;
+    padding-bottom:10px;
+}
+
+.reel-card{
+    width:180px;
+    height:300px;
+    border-radius:16px;
+    overflow:hidden;
+    background:#000;
+    box-shadow:0 6px 18px rgba(0,0,0,0.15);
+    transition:0.3s;
+}
+
+.reel-card:hover{
+    transform:scale(1.04);
+}
+
+.reel-card video{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+/* POSTS GRID */
+.posts-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+    gap:15px;
+}
+
+.post-card{
+    border-radius:16px;
+    overflow:hidden;
+    background:#fff;
+    box-shadow:0 4px 12px rgba(0,0,0,0.08);
+    transition:0.3s;
+    cursor:pointer;
+}
+
+.post-card:hover{
+    transform:translateY(-5px);
+}
+
+.post-card img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+/* MODAL */
+.modal{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.85);
+    justify-content:center;
+    align-items:center;
+    z-index:999;
+}
+
+.modal img{
+    max-width:85%;
+    max-height:85%;
+    border-radius:12px;
+}
+
+.close{
+    position:absolute;
+    top:20px;
+    right:30px;
+    font-size:35px;
+    color:#fff;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.close:hover{
+    color:#ff4d4d;
+    transform:scale(1.2);
+}
+
+/* DISCOVER BOX */
+.discover-box {
+    position: absolute;
+    right: 20px;
+    top: 15%;
+    width: 280px;
+    height: 350px;
+    background: #ffffff;
+    border: 1px solid #eee;
+    border-radius: 16px;
+    padding: 16px;
+    color: #222;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+}
+
+.discover-box h2 {
+    font-size: 16px;
+    margin-bottom: 12px;
+    color: #111;
+}
+
+/* USER LIST */
+.user-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    height: 280px;
+    overflow-y: auto;
+    padding-right: 5px;
+}
+
+/* SCROLLBAR */
+.user-list::-webkit-scrollbar {
+    width: 6px;
+}
+.user-list::-webkit-scrollbar-thumb {
+    background: #ccc;
+    border-radius: 10px;
+}
+
+/* USER CARD */
+.user-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px;
+    border-radius: 12px;
+    background: #f9fafc;
+    transition: 0.25s;
+}
+
+.user-card:hover {
+    background: #f1f3f7;
+}
+
+/* USER INFO */
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: #222;
+}
+
+/* AVATAR */
+.avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #4f8cff;
+}
+
+/* USERNAME */
+.username {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* FOLLOW BUTTON */
+.follow-btn {
+    background: #4f8cff;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 8px;
+    color: white;
+    font-size: 12px;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.follow-btn:hover {
+    background: #3a6fd9;
+    transform: scale(1.05);
+}
+
+/* SEARCH BOX */
+.search-box{
+    padding:10px 15px;
+    border-radius:30px;
+    border:1px solid #ddd;
+    outline:none;
+    background:#f5f7fb;
+    width:300px;
+}
+
+.search-box:focus{
+    border-color:#999;
+}
+</style>
+
+<body>
+    <div class="topbars" id="top">
+     <div style="display: flex;gap: 110px; align-items: center;"> 
+        <li><img style="background-color: transparent; height: 140px;filter: invert(0);" id="logo" src="{% static 'images/logo.png' %}"></a></li>       
+
+        <form action="" class="Searchbar" style="position: relative;" >  
+      <input  type="search" name="" id="" style="border: 1px solid grey;" placeholder="Search Your Intrests.....">
+     <button style="position: absolute;left: 88%; top: 10%;background-color: transparent;border: none;" type="submit" value="Search"><img style="height: 28px;" src="{%static 'images/search.png'%}" alt=""></button>
+    </form>
+</div>
+      <ul>
+        <div class="notif-wrapper">
+
+    <div class="notif-icon" onclick="toggleNotif()">
+        <img src="{% static 'images/notification.png' %}">
+        
+        {% if unread_count > 0 %}
+        <span class="notif-badge">{{ unread_count }}</span>
+        {% endif %}
+    </div>
+
+    <div id="notifDropdown" class="notif-dropdown">
+
+        {% for n in notifications %}
+            <div class="notif-item">
+                
+                <b>{{ n.sender.username }}</b>
+
+                {% if n.notification_type == "follow" %}
+                    started following you
+                {% elif n.notification_type == "like" %}
+                    liked your post
+                {% elif n.notification_type == "message" %}
+                    sent you a message request
+                {% endif %}
+
+            </div>
+        {% empty %}
+            <p>No notifications</p>
+        {% endfor %}
+
+    </div>
+
+</div>
+       <li>
+            <a id="sett" href="{% url 'profile' request.user.username %}" style="display: flex;text-decoration: none;color: white;align-items: center;gap: 20px;">
+            <img style="border-radius:50%;filter: invert(0);border: 1px solid navy;" src="{{ profile.profile_photo.url|default:'/static/default.png' }}">
+            </a>
+        </li>  
+    </ul>
+    </div>
+<div class="main-container">
+
+{% if query %}
+<h3>Results for "{{ query }}"</h3>
+{% endif %}
+
+<!-- TRENDING -->
+<div class="section">
+<h2>#Trending</h2>
+<div class="trending">
+{% for post in posts|slice:":5" %}
+<div class="trend-card" onclick="openModal('{{ post.image.url }}')">
+<img src="{{ post.image.url }}">
+</div>
+{% endfor %}
+</div>
+</div>
+
+<!-- REELS -->
+<div class="section">
+<h2 style="display: flex; gap: 10px;align-items: center;"><img style="height: 35px;" src="{%static 'images/animated.png'%}" alt=""> Reels</h2>
+<div class="reels-row">
+{% for reel in reels %}
+<div class="reel-card">
+<video src="{{ reel.video.url }}" muted loop></video>
+</div>
+{% endfor %}
+</div>
+</div>
+<!-- POSTS -->
+<div class="section">
+<h2 style="display: flex; gap: 10px;align-items: center;"><img style="height: 35px;" src="{%static 'images/post.png'%}" alt=""> Explore Posts</h2>
+<div class="posts-grid">
+{% for post in posts %}
+<div class="post-card" onclick="openModal('{{ post.image.url }}')">
+<img src="{{ post.image.url }}">
+</div>
+{% endfor %}
+</div>
+</div>
+
+</div>
+<div id="modal" class="modal" onclick="closeModal(event)">
+    <span class="close" onclick="closeModal(event)">×</span>
+    <img id="modal-img">
+</div>
+<div class="discover-box">
+    <h2>Discover People</h2>
+
+    <div class="user-list">
+        {% for user in users %}
+        <div class="user-card">
+
+            <a href="{% url 'profile' user.username %}" class="user-info">
+                {% if user.profile.profile_photo %}
+                <img src="{{ user.profile.profile_photo.url }}" class="avatar">
+                {% else %}
+                <img src="/media/default.png" class="avatar">
+                {% endif %}
+
+                <span class="username">@{{ user.username }}</span>
+            </a>
+
+            <button class="follow-btn">Follow</button>
+
+        </div>
+        {% endfor %}
+    </div>
+</div>
+     
+<div class="bottom-bar">
+   <ul>
+    <br>
+
+    <a style="text-decoration:none; display: flex;align-items: center;" href="{% url 'chat_home'%}"><li><img src="{% static 'images/home.png' %}">HOME</li></a>
+     <li><a style="text-decoration:none; display: flex;align-items: center;gap: 20px;" href="{% url 'reels_view'%}"><img src="{% static 'images/animated.png' %}">REELS</a></li>
+
+        <li onclick="openCreatePopup()" style="cursor: pointer;" class="create-post-btn">
+            <img id = "Create" src="{% static 'images/add.png' %}">
+         CREATE</li>
+
+        <li><a style="text-decoration:none; display: flex;align-items: center;gap: 20px;" href="{%url 'explore'%}"><img src="{% static 'images/ex.png' %}">EXPLORE</a></li>
+        <li><a style="cursor: pointer;display: flex;text-decoration: none;align-items: center;gap: 27px;padding: 5px;" href="{% url 'chat' %}"><img style="filter: invert(0); height: 28px;" src="{%static 'images/chat.png'%}" alt="">MESSAGES</a></li>
+        
+        <li>
+            <a id="sett" href="{% url 'profile' request.user.username %}" style="cursor: pointer;display: flex;text-decoration: none;align-items: center;gap: 20px;">
+            <img  style="border-radius:50%; filter: invert(0);" src="{{ profile.profile_photo.url|default:'/static/default.png' }}">
+            
+            PROFILE
+            </a>
+        </li>
+    <li>----------------------</li>
+    <li><a style="height: 40px;; cursor: pointer;display: flex;text-decoration: none;align-items: center;gap: 7px;" href="{% url 'settings' %}"><img style="height: 28px;" src="{%static 'images/settings.png'%}" alt="">SETTINGS</a></li>
+        
+    <li id="logout_wa">        
+   <form method="post" action="{% url 'logout' %}" ">
+                {% csrf_token %}
+                <button style="background:transparent;border-radius: 8px;border:none;display:flex;gap: 5px; height: 40px;color:rgb(0, 0, 0);align-items: center;font-size: 16px;">
+                    <img style="filter: invert(1);height: 28px;" src="{% static 'images/logout.png' %}">
+                
+           LOGOUT   
+                </button>
+            </form>
+        </li>
+    <br><br>
+    </ul>
+
+</div><script>
+function openModal(src){
+    document.getElementById("modal").style.display="flex";
+    document.getElementById("modal-img").src = src;
+}
+
+function closeModal(){
+    document.getElementById("modal").style.display="none";
+}
+
+/* AUTOPLAY */
+let observer = new IntersectionObserver(entries=>{
+entries.forEach(e=>{
+let v=e.target;
+e.isIntersecting?v.play():v.pause();
+});
+},{threshold:0.7});
+
+document.querySelectorAll("video").forEach(v=>observer.observe(v));
+
+/* SEARCH (DEBOUNCE) */
+let timer;
+document.querySelector(".search-box").addEventListener("input", function(){
+    clearTimeout(timer);
+    let value = this.value;
+
+    timer = setTimeout(()=>{
+        window.location.href = "?q=" + value;
+    }, 400);
+});
+
+function openModal(src){
+    document.getElementById("modal").style.display = "flex";
+    document.getElementById("modal-img").src = src;
+}
+
+function closeModal(e){
+    if(e.target.id === "modal" || e.target.classList.contains("close")){
+        document.getElementById("modal").style.display = "none";
+    }
+}
+
+/* ESC KEY SUPPORT */
+document.addEventListener("keydown", function(e){
+    if(e.key === "Escape"){
+        document.getElementById("modal").style.display = "none";
+    }
+});
+
+document.querySelectorAll(".follow-btn").forEach(btn => {
+    btn.addEventListener("click", function () {
+        
+        if (this.classList.contains("following")) {
+            // Unfollow
+            this.classList.remove("following");
+            this.innerText = "Follow";
+        } else {
+            // Follow
+            this.classList.add("following");
+            this.innerText = "Following";
+        }
+
+    });
+});
+</script>
+
+</body>

@@ -1,0 +1,486 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/style.css'%}">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Noto+Sans:ital,wght@0,100..900;1,100..900&family=Share+Tech&family=Titillium+Web:ital,wght@0,200;0,300;0,400;0,600;0,700;0,900;1,200;1,300;1,400;1,600;1,700&display=swap" rel="stylesheet">
+<style>
+ /* PAGE */
+body{
+    margin: 0;
+    font-family: "DM Sans", sans-serif;
+}
+
+/* CONTAINER */
+.reels-container{
+    margin-top: 100px;
+    height: 100vh;
+    overflow-y: scroll;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    scroll-snap-type: y mandatory;
+    scroll-behavior: smooth;
+
+    margin-left: 250px;
+    width: 90%;
+
+    background: #ffffff;
+}
+
+/* EACH REEL */
+.reels-container{
+    height: calc(100vh - 80px); /* 🔥 subtract topbar */
+    overflow-y: scroll;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    scroll-snap-type: y mandatory;
+    scroll-behavior: smooth;
+
+    margin-left: 250px;
+    width: calc(100% - 250px);
+
+
+}
+
+/* EACH REEL */
+.reel{
+    width: 380px;
+
+    /* 🔥 CRITICAL FIX */
+    height: calc(100vh - 80px);
+
+    flex-shrink: 0;
+
+    scroll-snap-align: start;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    position: relative;
+
+    border-radius: 20px;
+    overflow: hidden;
+
+    background: black;
+}
+/* VIDEO */
+.reel-video{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ACTION BUTTONS */
+.reel-actions{
+    position: absolute;
+    right: 12px;
+    bottom: 120px;
+    
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+
+    z-index: 999;
+}
+
+.reel-actions button{
+    background: rgba(0,0,0,0.5);
+    border: none;
+    border-radius: 50%;
+    padding: 8px;
+    cursor: pointer;
+}
+
+.reel-actions img{
+    height: 22px;
+}
+
+.like-count{
+    color: white;
+    font-size: 12px;
+}
+
+/* USER INFO */
+.reel-info{
+    position: absolute;
+    bottom: 20px;
+    left: 15px;
+    right: 15px;
+
+    color: white;
+    z-index: 5;
+}
+
+.reel-user{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 5px;
+}
+
+.reel-user-img{
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.reel-user span{
+    font-weight: 600;
+}
+
+.reel-info p{
+    font-size: 13px;
+    color: #ddd;
+}
+
+/* COMMENTS PANEL */
+.reel-comments{
+    position: absolute;
+    bottom: -100%;
+    left: 0;
+    width: 92%;
+     height: 65%;
+    background: #fff;
+    color: #111;
+
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+
+    padding: 15px;
+
+    transition: 0.3s ease;
+
+    display: flex;
+    flex-direction: column;
+
+    z-index: 10;
+}
+
+.reel-comments.active{
+    bottom: 0;
+}
+
+.comments-box{
+    flex: 1;
+    overflow-y: auto;
+    font-size: 13px;
+}
+
+.comments-box p{
+    margin-bottom: 6px;
+}
+
+/* COMMENT INPUT */
+.add-comment{
+    display: flex;
+    gap: 8px;
+}
+
+.add-comment input{
+    flex: 1;
+    padding: 10px;
+    border-radius: 20px;
+    border: 1px solid #ddd;
+    outline: none;
+}
+
+.add-comment button{
+    padding: 8px 14px;
+    border-radius: 20px;
+    border: none;
+    background: #0095f6;
+    color: white;
+    cursor: pointer;
+}
+
+/* SCROLLBAR */
+.reels-container::-webkit-scrollbar{
+    width: 5px;
+}
+.reels-container::-webkit-scrollbar-thumb{
+    background: #444;
+}
+</style>
+<body>
+    <div class="topbars" id="top">
+     <div style="display: flex;gap: 110px; align-items: center;"> 
+        <li><img style="background-color: transparent; height: 140px;filter: invert(0);" id="logo" src="{% static 'images/logo.png' %}"></a></li>       
+
+        <form action="" class="Searchbar" style="position: relative;" >  
+      <input  type="search" name="" id="" style="border: 1px solid grey;" placeholder="Search Your Intrests.....">
+     <button style="position: absolute;left: 88%; top: 10%;background-color: transparent;border: none;" type="submit" value="Search"><img style="height: 28px;" src="{%static 'images/search.png'%}" alt=""></button>
+    </form>
+</div>
+      <ul>
+        <div class="notif-wrapper">
+
+    <div class="notif-icon" onclick="toggleNotif()">
+        <img src="{% static 'images/notification.png' %}">
+        
+        {% if unread_count > 0 %}
+        <span class="notif-badge">{{ unread_count }}</span>
+        {% endif %}
+    </div>
+
+    <div id="notifDropdown" class="notif-dropdown">
+
+        {% for n in notifications %}
+            <div class="notif-item">
+                
+                <b>{{ n.sender.username }}</b>
+
+                {% if n.notification_type == "follow" %}
+                    started following you
+                {% elif n.notification_type == "like" %}
+                    liked your post
+                {% elif n.notification_type == "message" %}
+                    sent you a message request
+                {% endif %}
+
+            </div>
+        {% empty %}
+            <p>No notifications</p>
+        {% endfor %}
+
+    </div>
+
+</div>
+       <li>
+            <a id="sett" href="{% url 'profile' request.user.username %}" style="display: flex;text-decoration: none;color: white;align-items: center;gap: 20px;">
+            <img style="border-radius:50%;filter: invert(0);border: 1px solid navy;" src="{{ profile.profile_photo.url|default:'/static/default.png' }}">
+            </a>
+        </li>  
+    </ul>
+    </div>
+    <div class="reels-container">
+
+{% for reel in reels %}
+<div class="reel">
+
+    <!-- VIDEO -->
+    <video class="reel-video"
+           src="{{ reel.video.url }}"
+           loop
+           playsinline>
+    </video>
+
+    <!-- RIGHT ACTIONS -->
+    <div class="reel-actions">
+
+        <button type="button" onclick="likeReel({{ reel.id }})">
+            <img id="like-btn-{{ reel.id }}"
+                 class="like-img"
+                 src="{% if request.user in reel.likes.all %}/static/images/heart_red.png{% else %}{% static 'images/favorite.png' %}{% endif %}">
+        </button>
+
+        <span id="like-count-{{ reel.id }}" class="like-count">
+            {{ reel.likes.count }}
+        </span>
+
+        <button onclick="toggleComments({{ reel.id }})">
+            <img src="{% static 'images/comment.png' %}">
+        </button>
+
+    </div>
+
+    <!-- BOTTOM INFO -->
+    <div class="reel-info">
+
+        <div class="reel-user">
+            <img src="{{ reel.user.profile.profile_photo.url|default:'/media/default.png' }}"
+                 class="reel-user-img">
+            <span>@{{ reel.user.username }}</span>
+        </div>
+
+        <p>{{ reel.caption }}</p>
+
+    </div>
+
+    <!-- COMMENTS PANEL -->
+    <div class="reel-comments" id="comments-{{ reel.id }}">
+
+        <div class="comments-box" id="comments-box-{{ reel.id }}">
+
+            {% for comment in reel.comment_set.all %}
+                <p><b>{{ comment.user.username }}</b> {{ comment.text }}</p>
+            {% empty %}
+                <p>No comments yet</p>
+            {% endfor %}
+
+        </div>
+
+        <div class="add-comment">
+            <input type="text"
+                   id="comment-input-{{ reel.id }}"
+                   placeholder="Add a comment...">
+
+            <button onclick="addReelComment({{ reel.id }})">
+                Post
+            </button>
+        </div>
+
+    </div>
+
+</div>
+{% endfor %}
+
+</div>
+<button id="scrollUp">⬆</button>
+<button id="scrollDown">⬇</button>
+          
+<div class="bottom-bar">
+   <ul>
+    <br>
+
+    <a style="text-decoration:none; display: flex;align-items: center;" href="{% url 'chat_home'%}"><li><img src="{% static 'images/home.png' %}">HOME</li></a>
+     <li><a style="text-decoration:none; display: flex;align-items: center;gap: 20px;" href="{% url 'reels_view'%}"><img src="{% static 'images/animated.png' %}">REELS</a></li>
+
+        <li onclick="openCreatePopup()" style="cursor: pointer;" class="create-post-btn">
+            <img id = "Create" src="{% static 'images/add.png' %}">
+         CREATE</li>
+
+        <li><a style="text-decoration:none; display: flex;align-items: center;gap: 20px;" href="{%url 'explore'%}"><img src="{% static 'images/ex.png' %}">EXPLORE</a></li>
+        <li><a style="cursor: pointer;display: flex;text-decoration: none;align-items: center;gap: 27px;padding: 5px;" href="{% url 'chat' %}"><img style="filter: invert(0); height: 28px;" src="{%static 'images/chat.png'%}" alt="">MESSAGES</a></li>
+        
+        <li>
+            <a id="sett" href="{% url 'profile' request.user.username %}" style="cursor: pointer;display: flex;text-decoration: none;align-items: center;gap: 20px;">
+            <img  style="border-radius:50%; filter: invert(0);" src="{{ profile.profile_photo.url|default:'/static/default.png' }}">
+            
+            PROFILE
+            </a>
+        </li>
+    <li>----------------------</li>
+    <li><a style="height: 40px;; cursor: pointer;display: flex;text-decoration: none;align-items: center;gap: 7px;" href="{% url 'settings' %}"><img style="height: 28px;" src="{%static 'images/settings.png'%}" alt="">SETTINGS</a></li>
+        
+    <li id="logout_wa">        
+   <form method="post" action="{% url 'logout' %}" ">
+                {% csrf_token %}
+                <button style="background:transparent;border-radius: 8px;border:none;display:flex;gap: 5px; height: 40px;color:rgb(0, 0, 0);align-items: center;font-size: 16px;">
+                    <img style="filter: invert(1);height: 28px;" src="{% static 'images/logout.png' %}">
+                
+           LOGOUT   
+                </button>
+            </form>
+        </li>
+    <br><br>
+    </ul>
+
+</div>
+<script>
+document.querySelectorAll(".reel-video").forEach(video=>{
+    video.addEventListener("click",()=>{
+        video.paused ? video.play() : video.pause();
+    });
+});
+
+// AUTO PLAY ONLY VISIBLE VIDEO
+let observer = new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+        let video = entry.target;
+
+        if(entry.isIntersecting){
+            video.play();
+        }else{
+            video.pause();
+        }
+    });
+},{threshold:0.7});
+
+document.querySelectorAll(".reel-video").forEach(v=>observer.observe(v));
+
+
+// COMMENT TOGGLE
+function toggleComments(id){
+    document.getElementById("comments-"+id).classList.toggle("active");
+}
+
+
+// ADD COMMENT
+function addReelComment(id){
+    let input = document.getElementById("comment-input-"+id);
+    let text = input.value;
+
+    if(text.trim()==="") return;
+
+    fetch("/reel-comment/"+id+"/",{
+        method:"POST",
+        headers:{
+            "X-CSRFToken": getCookie("csrftoken"),
+            "Content-Type":"application/x-www-form-urlencoded"
+        },
+        body:"comment="+encodeURIComponent(text)
+    })
+    .then(res=>res.json())
+    .then(data=>{
+        document.getElementById("comments-box-"+id).innerHTML +=
+        `<p><b>${data.user}</b> ${data.text}</p>`;
+        input.value="";
+    });
+}
+
+
+// LIKE SYSTEM
+function likeReel(reelId){
+
+    let img = document.getElementById("like-btn-" + reelId);
+    let count = document.getElementById("like-count-" + reelId);
+
+    fetch("/like-reel/" + reelId + "/", {
+        method:"POST",
+        headers:{
+            "X-CSRFToken": getCookie("csrftoken")
+        }
+    })
+    .then(res => res.json())
+    .then(data => {
+
+        if(data.liked){
+            img.src = "/static/images/heart_red.png";
+        }else{
+            img.src = "/static/images/favorite.png";
+        }
+
+        count.innerText = data.count || 0;
+    });
+}
+
+
+// CSRF HELPER
+function getCookie(name){
+    let val=null;
+    document.cookie.split(";").forEach(c=>{
+        c=c.trim();
+        if(c.startsWith(name+"=")){
+            val=decodeURIComponent(c.substring(name.length+1));
+        }
+    });
+    return val;
+}
+
+
+// OPTIONAL: SCROLL SNAP IMPROVEMENT (WHEEL CONTROL)
+const container = document.querySelector(".reels-container");
+
+let isScrolling = false;
+
+container.addEventListener("wheel", (e)=>{
+    if(isScrolling) return;
+
+    isScrolling = true;
+
+    container.scrollBy({
+        top: e.deltaY > 0 ? window.innerHeight : -window.innerHeight,
+        behavior: "smooth"
+    });
+
+    setTimeout(()=> isScrolling = false, 500);
+});
+</script>
+
+</body>

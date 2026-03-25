@@ -1,0 +1,15 @@
+<h2>Chat Requests</h2>
+
+{% for r in requests %}
+
+<p>{{r.sender.username}}</p>
+
+<a href="{% url 'accept_request' r.id %}">
+<button>Accept</button>
+</a>
+
+<a href="{% url 'decline_request' r.id %}">
+<button>Decline</button>
+</a>
+
+{% endfor %}
